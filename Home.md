@@ -10,6 +10,8 @@ The application top level menu consists of common pages (modeled after VTAMP), a
 
 [[/images/appfactory/menu/app-factory-menu.png|Application Factory Toplevel Menu]]
 
+![](https://github.com/v22-appfactory/appfactory-wiki/blob/main/images/appfactory/menu/app-factory-menu.png)
+
 ### Common Pages
 * Home
 * Dashboard

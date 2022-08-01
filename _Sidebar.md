@@ -1,0 +1,1 @@
+https://github.com/v22-appfactory/appfactory-wiki/blob/main/_Sidebar.md

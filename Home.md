@@ -8,7 +8,7 @@ _TBD_
 
 The application top level menu consists of common pages (modeled after VTAMP), applications, and administration pages.
 
-![](https://github.com/v22-appfactory/appfactory-wiki/blob/main/images/appfactory/menu/app-factory-menu.png)
+[[/images/appfactory/menu/app-factory-menu.png|Application Factory Toplevel Menu]]
 
 ### Common Pages
 * Home
@@ -21,8 +21,7 @@ Applications that have been created are listed in the application section of the
 Administration sections.  The application order is set using the Administration menu pages.  [_TODO_] The applicatons listed will 
 be based on the user's application authorization.
 
-### [Administration Pages](https://github.com/v22-appfactory/appfactory-wiki/blob/main/pages/administration/Admin-Overview.md)
-* Form Builder
+### [Administration Pages](Admin-Overview "Application Administration")* Form Builder
 * Lookup Tables
 * Application Bunos
 * App Maintenance

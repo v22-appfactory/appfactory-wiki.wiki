@@ -1,6 +1,6 @@
 [Home](Home "Home")
 
-* [Administration Pages](/pages/administration/Admin-Overview.md "Administration Overview")
+* [Administration Pages](https://github.com/v22-appfactory/appfactory-wiki/blob/main/pages/administration/Admin-Overview.md)
 * [Application Pages](Application-Pages "Application Pages")
 * [Application Security](Application-Security "Application Security")
 * [Remote Query Requests](Remote-Query "Remote Query Requests")

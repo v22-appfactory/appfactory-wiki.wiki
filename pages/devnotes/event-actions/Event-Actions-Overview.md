@@ -5,7 +5,7 @@ pairings in more detail.
 
 
 ## UI or Browser Event/Actions
-The UI events are fired based on a user behavior in a formio form and are handled by the UI page.  The event fired is 
+The UI events are fired based on a user behavior in a UI page form and are handled by the page.  The event fired is 
 defined in a component and generally result from a click of a button or link.  The component can either be a formio
 component of a custom component such as the DataTable.vue.
 
@@ -38,7 +38,7 @@ The event is mapped with a handler in the formio form using the *v-on:event="han
     />
 ```
 The handler is a method in the VUE script which performs a defined action.  Simple actions such as 'clear' will perform
-an common action such as clearing the form.  Other events such as 'goto' require a __formeventactions__ record for the
+a common action such as clearing the form.  Other events such as 'goto' require a __formeventactions__ record for the
 form/event/action which defines the action that will be taken.
 
 ### Custom Components
@@ -83,7 +83,24 @@ Details of the __formeventactions__ table/records are provided in the
 [UI Event/Actions](UI-Event-Actions "UI Event/Actions") page.
      
 ## Server Actions
-__*TBD*__  
+Server Actions provide a means to take additional action when making a request to the services backend based on the HTTP
+request Method and URL.  These actions can be defined to be taken before (Pre), after (Post), or both.  An example could
+be sending email notifications after an issue record is created or updated.  An action is defined by creating a
+__urlactions__ record for a page/form using the administration page 
+[Server Request Actions Maintenance](Server-Request-Actions "Server Request Actions Maintenance").  Key attributes are:
+* pageformid - The page form for the record
+* method - GET, POST, PUT, DELETE (multiple methods are supported)
+* pre/post - When the action should be taken; pre or post handling of the request
+* url - The HTTP request URL to match; wild cards are supported 
+* actiondata - The data used in performing the action.  This generally defines request columns to be used by the action.
+* apiactionid - The action to perform; defined in the __apiactions__ table.
+
+Current __apiactions__ that can be performed:
+* email - Send email to a list of recipients
+* debug - Debugger action for testing
+* log - Write a log record
+* state - Create database record as state change history
+* clearcache - Clear all cached records
 
 ### Further Details
 Further information is provided on the [Server or URL Actions](Server-Requests "Server or URL Actions") page.

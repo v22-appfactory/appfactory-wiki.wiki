@@ -13,7 +13,7 @@
 * [Formio](Formio "Formio.js Overview")
   * [Formio Field Scripting](Formio-Scripting "Formio Field Scripting Notes")
   * [Formiojs Version Upgrade Issues](Formio-Versions "Formiojs version issues")
-* [Event Actions](Event-Actions-Overviiew "Event Actions") 
+* [Event Actions](Event-Actions-Overview "Event Actions") 
   
 [Sample Application](Sample-App "Sample Application")  
 [Testing](AppTesting "Testing")

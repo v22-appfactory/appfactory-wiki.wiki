@@ -1,7 +1,7 @@
 # Server Requests
 
 ### Overview
-Server Requests allow an actions (notification, logging, debugging, capture history record, etc) with a server request 
+Server Requests pair an action (notification, logging, debugging, capture history record, etc) with a server request 
 REST api call.  There are two steps in providing this functionality:
 * Annotate or decorate server API functions with processing that provides additional processing to the existing function.  
 This is 'aspect oriented programming' providing common features across multiple REST functions.  This is also referred to 

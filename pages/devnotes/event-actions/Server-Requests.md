@@ -3,7 +3,8 @@
 ### Overview
 Server Requests pair an action (notification, logging, debugging, capture history record, etc) with a server request 
 REST api call.  There are two steps in providing this functionality:
-* Annotate or decorate server API functions with processing that provides additional processing to the existing function.  
+* Annotate or decorate server API functions with an annotation that will wrap the function providing additional 
+processing to the existing function.  
 This is 'aspect oriented programming' providing common features across multiple REST functions.  This is also referred to 
 as 'cross-cutting concerns'.  In this case the common feature is attachment of additional processing before or after the
 REST request is processed. 

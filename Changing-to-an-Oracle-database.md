@@ -1,4 +1,3 @@
-# Changing to an Oracle database
 An analysis of the work required to change from Postgres to Oracle
 
 ## Purpose:

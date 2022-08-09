@@ -1,8 +1,10 @@
 This is an analysis of the work required to change from Postgres to Oracle
 
+
 ## Purpose:
 Due to uncertainty in the eventual deployment environment of Appfactory, there has been discussion about possibly needing to switch to a different database engine. This page attempts to record what information has been gathered so far about the work needed to facilitate a change in databases.
 ##
+
 
 ## Challenges:
 Before discussing the specifics of the work required it will be helpful to discuss some of the challenges that will be faced when setting up a development environment.
@@ -17,6 +19,7 @@ There is another possible option for devs on ARM CPUs, and that would be to use 
 
 Also, to use Oracle Instant Client on an M1 Mac it will be necessary to run it as a Docker container using [[colima | https://github.com/abiosoft/colima]] because it does not run on the Mac OS natively.
 ##
+
 
 ## Areas of focus:
 The following list represents where the majority of the work needed will happen.

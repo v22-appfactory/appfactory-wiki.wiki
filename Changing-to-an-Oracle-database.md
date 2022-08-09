@@ -65,7 +65,9 @@ This list of required work is not complete and as the topic of switching databas
 ***
 
 ## Next steps:
-* Determine if the production version of Oracle DB can support the virtual tables used in Appfactory
+* Determine if the version of Oracle DB used in production can support the virtual tables used in Appfactory
 * Determine if it is necessary to run Services in a container with node-oracle module installed
 * Continue research in needed areas
 * Test the performance of Oracle Express DB instance running in colima
+
+***

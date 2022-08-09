@@ -22,7 +22,7 @@ Also, to use Oracle Instant Client on an M1 Mac it will be necessary to run it a
 
 
 ## Areas of focus:
-The following list represents where the majority of the work needed will happen.
+The following list represents where the majority of the work that is needed will happen.
 * node-oracledb (npm package)
 * Switch to a supported ORM
 * Rewrite database functions

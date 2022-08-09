@@ -39,6 +39,12 @@ When using an M1 Mac this package will need to be downloaded and compiled manual
 In addition, it may be necessary to run the Services project in containers after installing this module because it is not natively supported on Mac OS but further testing would be necessary to verify this.
 
 ### Switch to a supported ORM
-Before switching out the Sequelize ORM it may be helpful to install the new ORM and remove Sequelize one database call at a time, adding each to the new ORM.
+Before switching out the Sequelize ORM it may be helpful to install the new ORM and remove Sequelize one database call at a time, adding each with the new ORM.
 
-There are several Object Relational Mappers (ORM) that will work with Oracle DB, but only two of them have the popularity
+There are several Object Relational Mappers (ORM) that will work with Oracle DB, but only two of them have the popularity and support needed to be viable options. They are:
+*[[Knex.js | https://knexjs.org/]]
+*[[TypeORM | https://typeorm.io/]]
+
+Knex is the more mature and popular of the two, but TypeORM offers but support for typescript. 
+
+More research into which one is the better fit for this project may be needed, but ideally Sequelize will support Oracle DB at some point in the future and switching ORMs will not be needed.

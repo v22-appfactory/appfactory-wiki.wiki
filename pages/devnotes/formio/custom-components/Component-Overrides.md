@@ -1,6 +1,8 @@
 # Overview
-A Formio component can be modified to behave as needed in Appfactory by: 1. extending the component, 2. overriding the 
-necessary methods, 3. replacing the Formio component with the extended component.   
+A Formio component can be modified to behave as needed in Appfactory by: 
+1. extending the component, 
+2. overriding the necessary methods, 
+3. replacing the Formio component with the extended component.   
 
 An example is the AppfactorySelect
 component which modifies two Select component methods.  This changes the reload behavior.  The full source of 

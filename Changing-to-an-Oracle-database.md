@@ -5,3 +5,10 @@ Due to uncertainty in the eventual deployment environment of Appfactory, there h
 
 ## Areas of focus:
 The following list represents where the majority of the work needed will happen.
+* node-oracledb (npm package)
+* Switch to a supported ORM
+* Rewrite database functions
+* Migrate existing data
+* More research
+
+## Challenges:

@@ -42,9 +42,30 @@ In addition, it may be necessary to run the Services project in containers after
 Before switching out the Sequelize ORM it may be helpful to install the new ORM and remove Sequelize one database call at a time, adding each with the new ORM.
 
 There are several Object Relational Mappers (ORM) that will work with Oracle DB, but only two of them have the popularity and support needed to be viable options. They are:
-*[[Knex.js | https://knexjs.org/]]
-*[[TypeORM | https://typeorm.io/]]
+* [[Knex.js | https://knexjs.org/]]
+* [[TypeORM | https://typeorm.io/]]
 
-Knex is the more mature and popular of the two, but TypeORM offers but support for typescript. 
+Knex is the more mature and popular of the two, but TypeORM offers better support for typescript. 
 
 More research into which one is the better fit for this project may be needed, but ideally Sequelize will support Oracle DB at some point in the future and switching ORMs will not be needed.
+
+### Rewrite database functions
+It will be necessary to take all the functions and stored procedures that are in use in the Postgres DB and rewrite them in Oracles procedural language dialect, PL/SQL.
+
+More research will be needed in this area to determine how difficult/time consuming this step will be.
+
+### Migrate existing data
+All the tables, schemas, and data need to be migrated to Oracle.
+
+More research will be needed in this area.
+
+### More research
+This list of required work is not complete and as the topic of switching databases is further explored, this list is expected to grow with new requirements.
+
+***
+
+## Next steps:
+* Determine if the production version of Oracle DB can support the virtual tables used in Appfactory
+* Determine if it is necessary to run Services in a container with node-oracle module installed
+* Continue research in needed areas
+* Test the performance of Oracle Express DB instance running in colima

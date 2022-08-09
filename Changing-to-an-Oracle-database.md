@@ -1,10 +1,10 @@
 This is an analysis of the work required to change from Postgres to Oracle
+***
 
 
 ## Purpose:
 Due to uncertainty in the eventual deployment environment of Appfactory, there has been discussion about possibly needing to switch to a different database engine. This page attempts to record what information has been gathered so far about the work needed to facilitate a change in databases.
-##
-
+***
 
 ## Challenges:
 Before discussing the specifics of the work required it will be helpful to discuss some of the challenges that will be faced when setting up a development environment.
@@ -18,7 +18,7 @@ Below is a link to an article with information on running Oracle Express DB on a
 There is another possible option for devs on ARM CPUs, and that would be to use Oracle Instant Client to connect a node.js application to connect to an Oracle DB cloud instance. Oracle offers a free instance of their cloud database that could be used to test queries and database functions for development. However, only Oracle Databases latest version is available to use and this may cause issues if the production environment is using an older version.
 
 Also, to use Oracle Instant Client on an M1 Mac it will be necessary to run it as a Docker container using [[colima | https://github.com/abiosoft/colima]] because it does not run on the Mac OS natively.
-##
+***
 
 
 ## Areas of focus:
@@ -29,4 +29,16 @@ The following list represents where the majority of the work needed will happen.
 * Migrate existing data
 * More research
 
+### node-oracledb
+This module will be necessary to install to allow the node.js application to communicate with the Oracle DB. It can be installed through npm if using an Intel CPU.
 
+When using an M1 Mac this package will need to be downloaded and compiled manually using the following instructions:
+
+[[Install node-oracledb | https://oracle.github.io/node-oracledb/INSTALL.html#github]]
+
+In addition, it may be necessary to run the Services project in containers after installing this module because it is not natively supported on Mac OS but further testing would be necessary to verify this.
+
+### Switch to a supported ORM
+Before switching out the Sequelize ORM it may be helpful to install the new ORM and remove Sequelize one database call at a time, adding each to the new ORM.
+
+There are several Object Relational Mappers (ORM) that will work with Oracle DB, but only two of them have the popularity

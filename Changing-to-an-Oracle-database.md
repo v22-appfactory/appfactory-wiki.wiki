@@ -47,13 +47,11 @@ There are several Object Relational Mappers (ORM) that will work with Oracle DB,
 * [[Knex.js | https://knexjs.org/]]
 * [[TypeORM | https://typeorm.io/]]
 
-Knex is the more mature and popular of the two, but TypeORM offers better support for typescript (if needed in the future).
+Knex is the more mature and popular of the two, but TypeORM offers better support for typescript (if needed in the future). Both of these ORMs seem like they would work well so this decision may just come down to developer preference. It is worth noting that the developer community seems to prefer the documentation of TypeORM vs Knex. More research into which one is the better fit for this project may be needed.
 
-Both of these ORMs seem like they would work well so this decision may just come down to developer preference.
+The majority of the work involved in switching ORMs will be in replacing every Sequelize usage throughout the Services project. It will be necessary to go through every file, mainly focused in controllers, and helper files, to find each usage and replace it with the new ORMs database call. All the data models will have to be changed into the format the works for the new ORM.
 
-It is worth noting that the developer community seems to prefer the documentation of TypeORM vs Knex.
-
-More research into which one is the better fit for this project may be needed, but ideally Sequelize will support Oracle DB at some point in the future and switching ORMs will not be needed.
+Its not known if the functions and methods that currently use Sequelize will need to be refactored due to an incompatibility in the returned data types from a new ORM. More research will be needed in this area after an a new ORM is selected.
 
 ### Rewrite database functions
 It will be necessary to take all the functions and stored procedures that are in use in the Postgres DB and rewrite them in Oracles procedural language dialect, PL/SQL.

@@ -1,7 +1,47 @@
 # Overview
+The DebugComponent is a custom component that was created to act as a guideline for adding custom components.  The steps
+taken to create it and add it to Formio are described here.
+
+## Create the Module
+Create a module DebugComponent.js in src/components/debugcomponent.  
+* Extend a Formio component.
+* Register the component with Formio
+```javascript
+class DebugComponent extends FieldComponent {
+  constructor(component, options, data) {
+    super(component, options, data);
+  }
+  ...
+}
+
+Formio.registerComponent('debugcomponent', DebugComponent);
+```
+## Add to FormBuilder
+* Add the schema and builderInfo attributes
+```javascript
+  static schema() {
+    return FieldComponent.schema({
+      type: 'debugcomponent'
+    });
+  }
+
+  static builderInfo = {
+    title: 'Debug Component',
+    group: 'basic',
+    icon: 'list-alt',
+    weight: 70,
+    documentation: 'http://help.form.io/userguide/#table',
+    schema: DebugComponent.schema()
+  };
+```
+* In App.vue add a require statement to cause the module to be executed and register
+```javascript
+const DebugComponent = require('./components/debugcomponent/DebugComponent.js');
+````
 
 ## Component Dialog API Tab
 
+Notes ==============================================================     
 Base.js
 ```javascript
 const _BaseEdit5 = require('./editForm/Base.edit.api');

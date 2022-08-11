@@ -13,8 +13,8 @@ a Vue/Vuetify component but can still interface with Formio.
 ## Extending Formio Components
 [Extending a Formio Component](Extend-Component "Extending a Formio Component")
 
-## Appfactory Custom Components in Form Builder
-[Appfactory components in Form Builder](Appfactory-Component-Form-Builder "Appfactory components in Form Builder")
+## Appfactory Custom Components
+[Appfactory Custom Components](Appfactory-Custom-Components "Appfactory Custom Components")
 
 ## Data Table Component
 [Data Table Component](Data-Table-Component "Data Table Component")

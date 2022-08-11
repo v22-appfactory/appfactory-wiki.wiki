@@ -272,3 +272,10 @@ key: 'mycomp',
 }
 ```
 
+## Adding the Component to Formio
+Once a component module has been created it is added to Formio renderer / builder using the Formio.use method.
+```javascript
+import { Formio } from 'formiojs';
+import YourModule from './yourmodule';
+Formio.use(YourModule);
+```

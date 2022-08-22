@@ -97,11 +97,14 @@ necessary to add logic for the component on the page.
 In order to call the *renderContent* method when a work request is selected it was necessary to check the 'Refresh On
 Change' checkbox on the Display tab. 
 ### Logic Tab
-In order to clear a selected work request a 'Reload' button was added with a Action set to 'Event' and the Button 
-Event set to 'clear'.  This causes a clear event to fire when the button is clicked.  On the Debug Component's Logic tab
-an Advanced Logic was added and named 'Refresh'.  This logic has Javascript that calls the component's *delatedRefresh*
-method to re-render the component after the form data changes.   
-The *delatedRefresh* method sets a timer to allow the form data to update and then calls the *renderContent* method:
+In order to clear a selected work request a 'Reload' button was added with an Action set to 'Event' and the Button 
+Event set to 'clear'.  This causes a clear event to fire when the button is clicked which will cause the Application.vue
+page to clear the form data (customData and relatedData properties).  On the Debug Component's Logic tab an Advanced 
+Logic was added and named 'Refresh'.  This logic is triggered by the Event clear and has Javascript that calls the 
+component's *delatedRefresh* method to re-render the component after the form data changes.
+
+The *delatedRefresh* method sets a timer to allow the form data to update and then calls the *renderContent* method
+which will re-render the updated data and then call the *redraw* method to refresh the screen:
 ```javascript
   delayedRefresh() {
     setTimeout(() => {

@@ -9,7 +9,7 @@ The API tab dialog fields:
 * Category - the table [categoryid]
 * Text Field Mapping - the column [fieldid]
 
-In the formio JSON the selections appear as:
+In the formio component JSON the selections appear as:
 ```javascript
 ...
   "datamap": {

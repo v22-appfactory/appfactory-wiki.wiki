@@ -40,27 +40,73 @@ container-registry.oracle.com/database/enterprise:19.3.0.0
 ```														
 Note: This container will take a while to start, around 45 minutes to 1 hour. After a successful start, the container status will be ‘healthy’
 
-## Install Node.js x86 
+## Install Node.js for both CPU architectures
+
+### Install Node.js x86 
 1. Uninstall all versions of Node.js
 2. Install Rosetta 2 if not already installed
-3. Open a new terminal using Rosetta
-4. Install nvm ‘curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.37.2/install.sh | bash’ in the native terminal. Source the shell profile.
-5. From the Rosetta terminal, run command: ‘arch’ (should out put ‘i386’)
-6. Run ‘nvm install lts/fermium’
-7. Run ‘nvm use lts/fermium’
-8. Run ‘node -e ‘console.log(process.arch)’’
-9. Should output x64
+3. Run the following install command from a native (ARM) terminal:
+```
+# See https://github.com/nvm-sh/nvm#installing-and-updating
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.37.2/install.sh | bash
+# Don't forget to source the command in your shell profile to make it available in new terminals!
+```
+4. From Rosetta Terminal (tick checkbox in Terminal right click menu -> Get Info -> Open using Rosetta)
+5. To verify you are running in Rosetta run:
+```
+arch
+-> i386
+```
+6. Install node. Run:
+```
+nvm install lts/fermium
 
-## Install Node.js ARM
-1. From native terminal run ‘arch’ command, should output ‘arm64’
-2. Run: ‘nvm install stable’
-3. Run: ’nvm use stable’
-4. Run: ‘node -e ‘console.log(process.arch)’, should out put ‘arm64’
-5. For more info and tips see guide at https://gist.github.com/LeZuse/bf838718ff2689c5fc035c5a6825a11c
+# Verify node installation
+nvm use lts/fermium
+node -e 'console.log(process.arch)'
+-> x64
+```
+
+### Install Node.js ARM
+1. Open a native terminal if not open already, verify you are running natively:
+```
+arch
+-> arm64
+```
+2. Install Node
+```
+nvm install stable
+```
+3. Verify installation:
+```
+nvm use stable
+node -e 'console.log(process.arch)'
+-> arm64
+```
+
+### Optional:
+```
+# To make DX a bit better you can alias your installations:
+nvm alias arm stable
+# arm -> stable (-> v15.6.0)
+nvm alias intel lts/fermium
+# intel -> lts/fermium (-> v14.15.4)
+
+# To test aliases:
+nvm use arm
+# Now using node v15.6.0 (npm v7.4.0)
+node -e 'console.log(process.arch)'
+-> arm64
+nvm use intel
+# Now using node v14.15.4 (npm v6.14.10)
+node -e 'console.log(process.arch)'
+-> x64
+```
 
 ## Install Oracle Instant Client
-1. Download instant client from Oracle at https://www.oracle.com/database/technologies/instant-client/macos-intel-x86-downloads.html
-2. Follow install instructions on the bottom of the same link as the download. NOTE: make sure you are using a Rosetta terminal for this install
+1. Download [[Instant Client from Oracle. || https://www.oracle.com/database/technologies/instant-client/macos-intel-x86-downloads.html]]
+2. Follow install instructions on the bottom of the same link as the download. 
+NOTE: make sure you are using a Rosetta terminal for this install.
 
 ## Install node-oracledb 
 1. Use lts/fermium version of installed node.js

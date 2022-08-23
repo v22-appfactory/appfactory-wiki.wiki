@@ -26,6 +26,8 @@
 * [Postgresql on Windows](Postgresql-Windows "Postgresql on Windows")
 * [Windows Deployment Notes](Windows-Deployment "Windows Deployment Notes")
 
+[[Changing the deployment environment | Changing the deployment environment]]
+
 ##### Docker Topics
 * [Keycloak Development Environment](Keycloak-Dev-Env "Keycloak Development Environment")
 * [Remote Debugging](Remote-Debugging "Remote Debugging")

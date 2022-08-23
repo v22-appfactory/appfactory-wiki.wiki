@@ -104,7 +104,7 @@ node -e 'console.log(process.arch)'
 ```
 
 ## Install Oracle Instant Client
-1. Download [[Instant Client from Oracle. || https://www.oracle.com/database/technologies/instant-client/macos-intel-x86-downloads.html]]
+1. Download [[Instant Client from Oracle. | https://www.oracle.com/database/technologies/instant-client/macos-intel-x86-downloads.html]]
 2. Follow install instructions on the bottom of the same link as the download. 
 NOTE: make sure you are using a Rosetta terminal for this install.
 

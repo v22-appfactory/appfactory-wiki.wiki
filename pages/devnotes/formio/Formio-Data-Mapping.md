@@ -7,7 +7,7 @@ The API tab dialog fields:
 * Property Name - __*must be*__ the column name
 * Application - the application that table/column belong to [appid]
 * Category - the table [categoryid]
-* Tesxt Field Mapping - the column [fieldid]
+* Text Field Mapping - the column [fieldid]
 
 In the formio JSON the selections appear as:
 ```javascript

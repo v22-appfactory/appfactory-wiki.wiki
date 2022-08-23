@@ -4,7 +4,7 @@ These topics explore some the challenges and possible solutions if the target de
 * [[Changing from Postgres to Oracle | Changing to an Oracle database]]
     * [[Oracle Database setup on M1 Mac | Oracle Database setup on M1 Mac]]
     * [[TypeORM vs Knex.js | Supported ORM]]
-    * [[Convert database functions | Convert PL/pgSQL to PLSQL]]
+    * [[Convert database functions | Convert PLpgSQL to PLSQL]]
     * [[Transfer existing data from Postgres | Transfer existing data from Postgres]]
     * TBD
 * BigIP vs Keycloak

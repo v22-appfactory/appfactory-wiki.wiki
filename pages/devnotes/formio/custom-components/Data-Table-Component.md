@@ -14,8 +14,8 @@ used in application forms and administrative pages:
 An example data table:    
 [[/images/custom-components/example-datatable.png|Example Datatable]]
 
-__*TODO:*__ More information about the 3 pieces and how they contribute to the re-use of the Vue component in the 
-different environments.
+__*TODO:*__ <span style="color: red;">More information about the 3 pieces and how they contribute to the re-use of the 
+Vue component in the different environments.</span>    
 The DataTable component has three pieces that handle how it is reused:
 * __/src/views/component/DataTable.vue__ - The Vue custom component that uses the Vuetify <v-data-table> element
 * __/src/components/datatable/DataTableComponent.js__ - The Formio custom component that extends Component and renders
@@ -23,7 +23,7 @@ The DataTable component has three pieces that handle how it is reused:
 * __/src/views/FormDataTable.vue__ - Vue wrapper that interfaces with Vue and renders the Vue component in the HTML 
 element
 
-__*TODO:*__  Diagram the components
+__*TODO:*__  <span style="color: red;">Diagram the components</span>
 
 
 ## DataTable.vue

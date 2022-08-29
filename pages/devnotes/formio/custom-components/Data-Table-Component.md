@@ -23,7 +23,7 @@ The DataTable component has three pieces that handle how it is reused:
 * __/src/views/FormDataTable.vue__ - Vue wrapper that interfaces with Vue and renders the Vue component in the HTML 
 element
 
-__*TODO:*__  <span style="color: red;">Diagram the components</span>
+[[/images/custom-components/datatable-components.png|Datatable Components]]
 
 
 ## DataTable.vue

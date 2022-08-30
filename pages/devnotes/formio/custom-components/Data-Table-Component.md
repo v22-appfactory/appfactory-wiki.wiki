@@ -14,8 +14,6 @@ used in application forms and administrative pages:
 An example data table:    
 [[/images/custom-components/example-datatable.png|Example Datatable]]
 
-__*TODO:*__ <span style="color: red;">More information about the 3 pieces and how they contribute to the re-use of the 
-Vue component in the different environments.</span>    
 The DataTable component has three pieces that handle how it is reused:
 * __/src/views/component/DataTable.vue__ - The Vue custom component that uses the Vuetify <v-data-table> element
 * __/src/components/datatable/DataTableComponent.js__ - The Formio custom component that extends Component and renders
@@ -36,7 +34,11 @@ provide wrappers that handle the interfacing with both formio and loading the HT
 Descriptions of those wrappers follow.
 
 ## DataTableComponent.js
-
+The DataTableComponent.js provides a Formio Component extension that provides two important functions:
+1. In the FormBuilder it displays the Datatable component as a choice to be included in the form.  It also defines the 
+edit dialog that is used to configure the component instance.  When saved the configuration is used to create the JSON
+that will be used when rendering the component in the Formio form.
+2. When the component is rendered it provides the HTML element that is displayed:
 ```javascript
 <v22-datatable id="v22-datatable" class="appfactory-formio-component" elemid="eig77de" elemkey="workRequests" 
                on:formdata-change="onFormDataChange($event)" vce-ready="">
@@ -45,6 +47,11 @@ Descriptions of those wrappers follow.
 ```
 
 ## FormDataTable.vue
+The FormDataTable.vue is a component that wraps the DataTable.vue extending its functionality slightly and handling
+the firing of edit and delete events.  The more important role that it plays is it is the component that is rendered
+when the 'v22-datatable' element is encountered using the __vue-custom-element__ wrapper.  The DataTableComponent.js 
+renders the HTML element (<v22-datatable>) and __vue-custom-element__ initializes the FormDataTable component inside of
+the 'v22-datatable' tags providing the actual FormDataTable component as HTML.
 ### vue-custom-element package
 The [vue-custom-element](https://www.npmjs.com/package/vue-custom-element "vue-custom-element") package allows a Vue
 custom component to be used in HTML which is what is required for a Formio custom component.  Basically a wrapper is
@@ -58,7 +65,8 @@ Custom Elements.
 >Vue 0.12.x, 1.x and 2.x    
 >Small - 2.7 kb min+gzip, optional polyfill - 5 kb min+gzip
 
-
+The vue-custom-element package is imported in the main.js and the FormDataTable component is mapped to the 
+'v22-datatable' element in the call to __customElement__:
 
 main.js
 ```javascript

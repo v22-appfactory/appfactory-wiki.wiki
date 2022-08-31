@@ -88,3 +88,78 @@ Component.prototype.sanitize = function(dirty) {
   return baseSanitize.call(this, dirty, this.options);
 };
 ```
+## Action Icons
+The DataTable shows actions icons for edit and delete for each row (see the example data table illustration above). 
+Clicking the icons fires an event which needs to be handled by the parent container taking the appropriate action. 
+When used in a Formio form the action is generally handled by the Application.vue page.  In the case of the delete 
+action the deletion is done by the page.  In the case of the edit action a check is made for a formeventactions record 
+for the pageform and the appropriate action is taken if a action record is provided.
+
+Removing or hiding the action icons when used in a Formio form is done by selecting the 'Hide Edit Action' and/or 
+'Hide Delete Action' checkbox in the Data Table Component edit dialog's Display tab when configuring the component in 
+the FormBuilder.  This will supress showing the action icons thereby preventing the edit or delete events.
+
+[[/images/custom-components/hide-action-display-tab.png|Hide Actions on Display Tab]]
+
+ This is illustrated in the Test Datatable page:   
+ [[/images/custom-components/example-no-actions.png|Example no actions]]
+
+## Customizing the Component Edit Dialog
+In order to add the hide action checkboxes the edit form for the DataTable Component was modified.  This was done by 
+creating a Datatable.edit.display.js which defines the custom property fields to be added to the Display tab.  The
+Datatable.form.js does the adding of the custom property fields to the display tab and the DataTableComponent.js 
+replaces the editForm with the updated Datatable.form.
+__src/components/datatable/editForm/Datatable.edit.display.js__    
+```javascript
+export default [
+  {
+    type: 'checkbox',
+    input: true,
+    inputType: 'checkbox',
+    key: 'hideEditAction',
+    label: 'Hide Edit Action',
+    weight: 115,
+    tooltip: 'Checking this checkbox will hide and disable the Edit action.',
+  },{
+    type: 'checkbox',
+    input: true,
+    inputType: 'checkbox',
+    key: 'hideDeleteAction',
+    label: 'Hide Delete Action',
+    weight: 115,
+    tooltip: 'Checking this checkbox will hide and disable the Delete action.',
+  }
+];
+```
+__src/components/datatable/Datatable.form.js__        
+```javascript
+var __spreadArrays = (this && this.__spreadArrays) || function () {
+  for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
+  for (var r = Array(s), k = 0, i = 0; i < il; i++)
+    for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++)
+      r[k] = a[j];
+  return r;
+};
+
+import nestedComponentForm from 'formiojs/components/_classes/nested/NestedComponent.form';
+import DatatableEditDisplay from './editForm/Datatable.edit.display';
+
+export default function () {
+  var extend = [];
+  for (var _i = 0; _i < arguments.length; _i++) {
+    extend[_i] = arguments[_i];
+  }
+  return nestedComponentForm.apply(void 0, __spreadArrays([[
+    {
+      key: 'display',
+      components: DatatableEditDisplay
+    }
+  ]], extend));
+}
+```
+__src/components/datatable/DataTableComponent.js__        
+```javascript
+const editForm = require('./Datatable.form').default;
+...
+static editForm = editForm;
+```

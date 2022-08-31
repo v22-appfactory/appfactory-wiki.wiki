@@ -108,7 +108,8 @@ the FormBuilder.  This will supress showing the action icons thereby preventing 
 In order to add the hide action checkboxes the edit form for the DataTable Component was modified.  This was done by 
 creating a Datatable.edit.display.js which defines the custom property fields to be added to the Display tab.  The
 Datatable.form.js does the adding of the custom property fields to the display tab and the DataTableComponent.js 
-replaces the editForm with the updated Datatable.form.
+replaces the editForm with the updated Datatable.form.    
+
 __src/components/datatable/editForm/Datatable.edit.display.js__    
 ```javascript
 export default [

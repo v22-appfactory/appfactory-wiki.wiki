@@ -5,6 +5,7 @@ These topics explore some the challenges and possible solutions if the target de
     * [[Use a new ORM | Supported ORM]]
     * [[Convert database functions | Convert PLpgSQL to PLSQL]]
     * [[Transfer existing data from Postgres | Transfer existing data from Postgres]]
+    * [[An outline of work to change to Oracle database | An outline of work to change to Oracle database]]
     * [[TBD moving from Postgres | TBD moving from Postgres]]
 * [[BigIP vs Keycloak | BigIP vs Keycloak]]
 * [[Apache vs IIS vs Docker | Apache vs IIS vs Docker]]

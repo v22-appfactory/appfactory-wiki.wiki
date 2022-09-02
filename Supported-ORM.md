@@ -1,14 +1,33 @@
-Switch to a supported ORM
-As of writing this Sequelize does not support Oracle DB and there are not any viable npm packages to solve this problem. So it will be necessary to switch to a different ORM if using an Oracle DB.
+# Define the problem:
+The ORM that is currently being used in the project, Sequelize, does not support Oracle database at this time. A different ORM or query builder will be needed and every database call made by Sequelize will need to be replaced.
 
-Before switching out the Sequelize ORM it may be helpful to install the new ORM and remove Sequelize one database call at a time, adding each with the new ORM.
+# Our options:
+There are two viable options to replace Sequelize, [Knex.js](https://knexjs.org/) and [TypeORM](https://typeorm.io/).
 
-There are several Object Relational Mappers (ORM) that will work with Oracle DB, but only two of them have the popularity and support needed to be viable options. They are:
+## TypeORM:
+### Pro's:
+* Is a full ORM, allowing for Modeling of database objects.
+* Slightly simpler syntax for some database calls
+* Can define relations between objects
 
-[Knex.js](https://knexjs.org/)
-[TypeORM](https://typeorm.io/)
-Knex is the more mature and popular of the two, but TypeORM offers better support for typescript (if needed in the future). Both of these ORMs seem like they would work well so this decision may just come down to developer preference. It is worth noting that the developer community seems to prefer the documentation of TypeORM vs Knex. More research into which one is the better fit for this project may be needed.
+### Con's:
+* TypeORM is intended for projects that are using TypeScript
+* Hard to find documentation on using TypeORM in a javascript project beyond the most basic uses
+* Installing TypeScript would present a new set of challenges
 
-The majority of the work involved in switching ORMs will be in replacing every Sequelize usage throughout the Services project. It will be necessary to go through every file, mainly focused in controllers, and helper files, to find each usage and replace it with the new ORMs database call. All the data models will have to be changed into the format the works for the new ORM.
+## Knex.js:
+### Pro's:
+* Easy to install in our project
+* Works well with Oracle
+* Good documentation
 
-Its not known if the functions and methods that currently use Sequelize will need to be refactored due to an incompatibility in the returned data types from a new ORM. More research will be needed in this area after an a new ORM is selected.
+### Con's:
+* Not an ORM, but is a query builder
+* Does not use object models
+* Queries may be slightly longer and more complex
+* Slightly longer development time
+
+# Recommendation:
+While TypeORM is a full ORM like Sequelize, and provides all the same features and functionality, it would not be a great fit for our project because it is intended for use with TypeScript projects. We would miss out on all the benefits of using TypeScript, not have good documentation and it would take longer to implement.
+
+Knex.js is the better choice for our project. There are no significant challenges to using it in our project and will allow for faster development time vs TypeORM.

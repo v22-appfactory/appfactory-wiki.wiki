@@ -27,6 +27,15 @@
 * [Windows Deployment Notes](Windows-Deployment "Windows Deployment Notes")
 
 [[Changing the deployment environment | Changing the deployment environment]]
+* [[Overview of changing from Postgres to Oracle | Changing to an Oracle database]]
+    * [[Oracle Database setup on M1 Mac | Oracle Database setup on M1 Mac]]
+    * [[Use a new ORM | Supported ORM]]
+    * [[Convert database functions | Convert PLpgSQL to PLSQL]]
+    * [[Transfer existing data from Postgres | Transfer existing data from Postgres]]
+    * [[TBD moving from Postgres | TBD moving from Postgres]]
+* [[BigIP vs Keycloak | BigIP vs Keycloak]]
+* [[Apache vs IIS vs Docker | Apache vs IIS vs Docker]]
+* [[A possible approach | A possible approach]]
 
 ##### Docker Topics
 * [Keycloak Development Environment](Keycloak-Dev-Env "Keycloak Development Environment")

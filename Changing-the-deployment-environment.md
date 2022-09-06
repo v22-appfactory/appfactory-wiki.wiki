@@ -1,4 +1,4 @@
-These topics explore some the challenges and possible solutions if the target deployment environment is changed for appfactory.
+These topics explore some of the challenges and possible solutions if the target deployment environment is changed for appfactory.
 
 * [[Changing from Postgres to Oracle | Changing to an Oracle database]]
     * [[Oracle Database setup on M1 Mac | Oracle Database setup on M1 Mac]]

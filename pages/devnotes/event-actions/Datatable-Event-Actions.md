@@ -81,10 +81,13 @@ default property which sets the flags to true:
     },
 ```
 ### Formio Datatable Component
+Displaying the edit/delete action icons is done in the FormBuilder when configuring the datatable component using the
+'Display' tab of the component.   
+[[/images/custom-components/hide-action-display-tab.png|Hide Actions on Display Tab]]
+As described above the hosting page then provides the edit and delete handlers.  The edit handler first saves the 
+record data to the application store and then uses a formeventactions record for the page to handle navigation to the 
+page where the record will be edited.
 
 ### Ad Hoc Reports
 
 
-## Handling Action Events
-### Delete Action
-### Edit Action

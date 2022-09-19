@@ -1,14 +1,67 @@
-Switch to a supported ORM
-As of writing this Sequelize does not support Oracle DB and there are not any viable npm packages to solve this problem. So it will be necessary to switch to a different ORM if using an Oracle DB.
+# Define the problem:
+The ORM that is currently being used in the project, Sequelize, does not support Oracle database at this time. A different ORM or query builder will be needed and every database call made by Sequelize will need to be replaced.
 
-Before switching out the Sequelize ORM it may be helpful to install the new ORM and remove Sequelize one database call at a time, adding each with the new ORM.
+# Our options:
+There are two viable options to replace Sequelize, [Knex.js](https://knexjs.org/) and [TypeORM](https://typeorm.io/).
 
-There are several Object Relational Mappers (ORM) that will work with Oracle DB, but only two of them have the popularity and support needed to be viable options. They are:
+## TypeORM:
+### Pro's:
+* Is a full ORM, allowing for Modeling of database objects.
+* Slightly simpler syntax for some database calls
+* Can define relations between objects
 
-[Knex.js](https://knexjs.org/)
-[TypeORM](https://typeorm.io/)
-Knex is the more mature and popular of the two, but TypeORM offers better support for typescript (if needed in the future). Both of these ORMs seem like they would work well so this decision may just come down to developer preference. It is worth noting that the developer community seems to prefer the documentation of TypeORM vs Knex. More research into which one is the better fit for this project may be needed.
+### Con's:
+* TypeORM is intended for projects that are using TypeScript
+* Hard to find documentation on using TypeORM in a javascript project beyond the most basic uses
+* Installing TypeScript would present a new set of challenges
 
-The majority of the work involved in switching ORMs will be in replacing every Sequelize usage throughout the Services project. It will be necessary to go through every file, mainly focused in controllers, and helper files, to find each usage and replace it with the new ORMs database call. All the data models will have to be changed into the format the works for the new ORM.
+## Knex.js:
+### Pro's:
+* Easy to install in our project
+* Works well with Oracle
+* Good documentation
 
-Its not known if the functions and methods that currently use Sequelize will need to be refactored due to an incompatibility in the returned data types from a new ORM. More research will be needed in this area after an a new ORM is selected.
+### Con's:
+* Not an ORM, but is a query builder
+* Does not use object models
+* Queries may be slightly longer and more complex
+* Slightly longer development time
+
+# Recommendation:
+While TypeORM is a full ORM like Sequelize, and provides all the same features and functionality, it would not be a great fit for our project because it is intended for use with TypeScript projects. We would miss out on all the benefits of using TypeScript, not have good documentation and it would take longer to implement.
+
+Knex.js is the better choice for our project. There are no significant challenges to using it in our project and will allow for faster development time vs TypeORM.
+
+# Examples:
+The following examples come from the `bunoController.js` that was switched to use Knex instead of Sequelize.
+
+### appBunosFindAll
+
+Sequelize
+
+![Screen Shot 2022-09-02 at 3 44 48 PM](https://user-images.githubusercontent.com/69368815/188225926-66313d94-e71a-422e-9642-a9b8cae88b2d.png)
+
+
+Knex
+
+![Screen Shot 2022-09-02 at 3 46 35 PM](https://user-images.githubusercontent.com/69368815/188226141-19fab4d4-1037-45d2-9286-3a908de78209.png)
+
+The Sequelize query is making use of the relations that have been defined between `Buno` and `AppBunos` in the models to join the two tables.
+
+The Knex query must specify how to join the tables explicitly.
+
+
+### appBunosBulkAdd
+
+Sequelize
+
+![Screen Shot 2022-09-02 at 3 56 05 PM](https://user-images.githubusercontent.com/69368815/188227198-75c06879-eff1-41f4-b08a-b5c3eda82f11.png)
+
+
+Knex
+
+![Screen Shot 2022-09-02 at 3 57 06 PM](https://user-images.githubusercontent.com/69368815/188227317-a1029145-ed86-4b97-8c5b-2c2d3039a57e.png)
+
+In this example the Sequelize query makes a call a database function, `appbunosBulkAdd`, and passes in the arguments to handle adding the array of appbunos to the table.
+
+The Knex query can insert an array of items into a table and return an array, the id's of all inserted records in this case.

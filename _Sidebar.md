@@ -16,7 +16,8 @@
   * [Formio Database Table/Column Mapping](Formio-Data-Mapping "Formio Database Table/Column Mapping")
   * [Formiojs Version Upgrade Issues](Formio-Versions "Formiojs version issues")
 * [Event Actions](Event-Actions-Overview "Event Actions") 
-  
+* [Configuring Datatable Event Actions](Datatable-Event-Actions "Configuring Datatable Event Actions")
+
 [Sample Application](Sample-App "Sample Application")  
 [Testing](AppTesting "Testing")
 

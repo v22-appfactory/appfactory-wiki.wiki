@@ -81,13 +81,23 @@ default property which sets the flags to true:
     },
 ```
 ### Formio Datatable Component
-Displaying the edit/delete action icons is done in the FormBuilder when configuring the datatable component using the
-'Display' tab of the component.   
+Configuring the display of the edit/delete action icons for datatables in a Formio form is done in the FormBuilder.  The
+configuration is done in the edit dialog on the 'Display' tab.  Unchecking the 'Hide Edit Action' and/or 'Hide Delete 
+Action' checkboxes will display the icons.  By default the icons are hidden.    
 [[/images/custom-components/hide-action-display-tab.png|Hide Actions on Display Tab]]
-As described above the hosting page then provides the edit and delete handlers.  The edit handler first saves the 
-record data to the application store and then uses a formeventactions record for the page to handle navigation to the 
-page where the record will be edited.
+As described above the hosting page then provides the edit and delete handlers.  The delete handler removes the selected 
+record.  The edit handler first saves the record data to the application store and then uses a formeventactions record 
+for the page to handle navigation to the page where the record will be edited.
 
 ### Ad Hoc Reports
-
-
+Configuration of Ad Hoc report results is done in the Report Builder.  For a saved query owned by the current user, once
+loaded a 'Result Actions Maintenance' icon is displayed in the upper right corner of the page.     
+[[/images/event-actions/result-actions-maint-icon.png|Result Actions Maintenance Icon]]
+Clicking the icon will display the dialog.  By default the dialog shows two checkboxes for showing edit and delete 
+icons.  If the 'Show edit action' checkbox is checked a form is shown for adding formeventactions records. This allows 
+the addition of a edit/navigate event/action so that when the user clicks the edit icon the user will be taken to a 
+different page to edit the record.
+[[/images/event-actions/result-actions-maint-dlg.png|Result Actions Maintenance Dialog]]
+Clicking the 'Submit' button updates the formeventactions record for the query.    
+Clicking the 'Done' button dismisses the dialog and updates the adhoc_queries record if there are changes to the edit or
+delete checkboxes.

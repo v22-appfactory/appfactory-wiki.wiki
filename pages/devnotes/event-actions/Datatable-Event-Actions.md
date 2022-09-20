@@ -91,13 +91,15 @@ for the page to handle navigation to the page where the record will be edited.
 
 ### Ad Hoc Reports
 Configuration of Ad Hoc report results is done in the Report Builder.  For a saved query owned by the current user, once
-loaded a 'Result Actions Maintenance' icon is displayed in the upper right corner of the page.     
+loaded, a 'Result Actions Maintenance' icon is displayed in the upper right corner of the page.     
 [[/images/event-actions/result-actions-maint-icon.png|Result Actions Maintenance Icon]]
+
 Clicking the icon will display the dialog.  By default the dialog shows two checkboxes for showing edit and delete 
 icons.  If the 'Show edit action' checkbox is checked a form is shown for adding formeventactions records. This allows 
 the addition of a edit/navigate event/action so that when the user clicks the edit icon the user will be taken to a 
-different page to edit the record.
+different page to edit the record.    
 [[/images/event-actions/result-actions-maint-dlg.png|Result Actions Maintenance Dialog]]
+
 Clicking the 'Submit' button updates the formeventactions record for the query.    
 Clicking the 'Done' button dismisses the dialog and updates the adhoc_queries record if there are changes to the edit or
 delete checkboxes.

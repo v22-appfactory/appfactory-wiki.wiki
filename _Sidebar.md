@@ -18,6 +18,7 @@
   * [Formiojs Version Upgrade Issues](Formio-Versions "Formiojs version issues")
 * [Event Actions](Event-Actions-Overview "Event Actions") 
 * [Configuring Datatable Event Actions](Datatable-Event-Actions "Configuring Datatable Event Actions")
+* [Vue Version 2.7](Vue-27 "Vue Version 2.7")
 
 ***  
 [Sample Application](Sample-App "Sample Application")  

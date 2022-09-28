@@ -26,4 +26,26 @@ This is noted since there may be more of a problem with the time-outs under the 
 TypeError: Cannot read property 'createDocumentFragment' of null
 ```
 
+## Vue 2.7
+The following steps were made while upgrading to Vue 2.7
+* changed the vue dependency in package.json to ^2.7.0
+* changed the vue-template-compiler in package.json to ^2.7.10  
+__NOTE:__  The page 'Vue 2.7 "Naruto" Released' states that vue-template-compiler is no longer needed.  When it was
+removed it caused a dependency error during startup, so it was restored and upgraded.
+* delete package-lock.json
+* removed node_modules directory structure
+* ran 'npm install' to rebuild node_modules and upgrade dependencies
+
+A cursory test of the application UI was done.  The unit and E2E tests were then run successfully.
+
+## Node and Git Versions
+As a part of the testing the Node and Git versions were upgraded and retested to see if there were any issues.  In the 
+past there have been issues with Node versions and sequelize.
+
+The following upgrades were done and tested:
+* git version 2.37.3
+* node version v16.17.1
+
+Again the UI was tested to see if any issues appeared and none were found.  The unit and E2E tests were re-run
+sucessfully.
 
